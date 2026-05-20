@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable global helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Scores collection (Leaderboard) rules
+    match /scores/{scoreId} {
+      // Leaderboard reads are open so everyone can see the rankings
+      allow read: if true;
+
+      // Create is open but strictly validated
+      allow create: if (
+        isValidId(scoreId) &&
+        incoming().keys().hasAll(['name', 'score', 'timeTaken', 'answers', 'createdAt']) &&
+        incoming().keys().size() == 5 &&
+        incoming().name is string &&
+        incoming().name.size() >= 1 &&
+        incoming().name.size() <= 30 &&
+        incoming().score is int &&
+        incoming().score >= 0 &&
+        incoming().score <= 10 &&
+        incoming().timeTaken is int &&
+        incoming().timeTaken >= 0 &&
+        incoming().timeTaken <= 3600 &&
+        incoming().answers is map &&
+        incoming().createdAt == request.time
+      );
+
+      // Entries are immutable. Nobody is allowed to edit or delete any submitted score.
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Score": {
+      "title": "Quiz score entry",
+      "description": "Represents a user's quiz attempt, outcome, and metadata.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nickname or name entered by the user"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Total correct answers out of 10"
+        },
+        "timeTaken": {
+          "type": "integer",
+          "description": "Time taken in seconds to complete the quiz"
+        },
+        "answers": {
+          "type": "object",
+          "description": "Key-value of question to answer selected"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of when the score was recorded"
+        }
+      },
+      "required": ["name", "score", "timeTaken", "answers", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/scores/{scoreId}": {
+      "schema": "Score",
+      "description": "Collection of user quiz scores for the leaderboard"
+    }
+  }
+}

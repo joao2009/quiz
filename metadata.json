@@ -1,0 +1,6 @@
+{
+  "name": "Quiz Kodular",
+  "description": "Um quiz interativo e desafiador sobre lógica de blocos de programação no Kodular, com ranking de pontuação em tempo real!",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
